@@ -1,0 +1,484 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ResumeCraft by Arjun Shrestha — create professional resumes with customizable templates.">
+<title>ResumeCraft Pro | Arjun Shrestha</title>
+
+<style>
+:root {
+  --bg: #f3f5fb;
+  --card: #ffffff;
+  --text: #172033;
+  --muted: #687386;
+  --primary: #5b55e7;
+  --border: #e3e7f0;
+  --shadow: 0 12px 35px rgba(30, 40, 80, .08);
+}
+
+body.dark {
+  --bg: #101525;
+  --card: #1b2336;
+  --text: #f3f5ff;
+  --muted: #aab4cb;
+  --border: #343e54;
+  --shadow: 0 12px 35px rgba(0, 0, 0, .2);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background .2s, color .2s;
+}
+
+button, input, textarea, select { font: inherit; }
+
+button { cursor: pointer; }
+
+header {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 15px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.brand { font-size: 22px; font-weight: 800; }
+.brand span { color: var(--primary); }
+.brand small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  margin-top: 3px;
+}
+
+.header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+button {
+  border: 0;
+  border-radius: 9px;
+  padding: 10px 14px;
+  font-weight: 700;
+  transition: transform .15s, opacity .15s;
+}
+
+button:hover { transform: translateY(-1px); }
+.primary { background: var(--primary); color: white; }
+.secondary { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+.danger { background: #ffe9ec; color: #b42336; }
+
+.hero {
+  padding: 36px 5% 25px;
+  max-width: 1500px;
+  margin: auto;
+}
+
+.hero h1 { font-size: clamp(27px, 4vw, 42px); margin: 0 0 10px; }
+.hero p { color: var(--muted); line-height: 1.7; max-width: 700px; margin: 0; }
+
+.badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 17px; }
+.badge {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 7px 11px;
+  font-size: 12px;
+}
+
+.workspace {
+  max-width: 1500px;
+  margin: auto;
+  padding: 0 5% 40px;
+  display: grid;
+  grid-template-columns: minmax(300px, .9fr) minmax(350px, 1.1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 22px;
+  min-width: 0;
+}
+
+.panel h2 { font-size: 20px; margin: 0 0 6px; }
+.panel .hint { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+
+.field { margin: 15px 0; }
+label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 7px; }
+
+input, textarea, select {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 11px 12px;
+  border-radius: 9px;
+  outline: none;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(91,85,231,.12);
+}
+
+textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.section-title {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  margin-top: 22px;
+}
+
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 15px; }
+
+.preview-wrap {
+  background: #e6e9f2;
+  padding: 14px;
+  border-radius: 12px;
+  overflow: auto;
+}
+
+body.dark .preview-wrap { background: #101525; }
+
+.resume {
+  background: white;
+  color: #202738;
+  width: 100%;
+  max-width: 800px;
+  min-height: 950px;
+  margin: auto;
+  padding: 42px 45px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.09);
+  overflow-wrap: anywhere;
+  font-family: Arial, sans-serif;
+}
+
+.resume h1 { font-size: 30px; margin: 0 0 8px; }
+.resume .contact { color: #5d6677; font-size: 12px; line-height: 1.8; }
+.resume h3 {
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-size: 13px;
+  border-bottom: 2px solid #5b55e7;
+  padding-bottom: 7px;
+  margin: 23px 0 11px;
+}
+.resume p, .resume li { font-size: 12px; line-height: 1.65; }
+.resume p { margin: 5px 0; }
+.resume ul { padding-left: 18px; margin: 5px 0; }
+.resume .item { margin: 12px 0; }
+.resume .item strong { font-size: 13px; }
+.resume .sub { color: #606a7a; font-size: 11px; margin-top: 3px; }
+.resume .skills { line-height: 2; }
+
+.resume.template-modern { border-top: 10px solid #5b55e7; }
+.resume.template-compact { padding: 30px 36px; }
+.resume.template-compact h3 { margin-top: 15px; }
+.resume.template-creative h1 { color: #078477; }
+.resume.template-creative h3 { border-color: #078477; }
+.resume.template-elegant { font-family: Georgia, serif; }
+.resume.template-elegant h1 { font-weight: 500; }
+.resume.template-elegant h3 { border-color: #b48a4a; }
+.resume.template-executive h1 { letter-spacing: 1px; }
+.resume.template-executive h3 { border-color: #23395d; }
+.resume.template-ats { font-family: Arial, sans-serif; padding: 35px; }
+.resume.template-ats h3 { text-transform: none; letter-spacing: 0; border-bottom: 1px solid #777; }
+
+.status {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 12px;
+  min-height: 16px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 900px) {
+  .workspace { grid-template-columns: 1fr; }
+  .resume { min-height: 700px; padding: 30px 25px; }
+}
+
+@media (max-width: 520px) {
+  header { align-items: flex-start; }
+  .brand { font-size: 18px; }
+  .header-actions button { padding: 9px; font-size: 12px; }
+  .two { grid-template-columns: 1fr; }
+  .panel { padding: 16px; }
+  .hero { padding-top: 27px; }
+}
+
+@media print {
+  body { background: white !important; }
+  body * { visibility: hidden !important; }
+  #resumePreview, #resumePreview * { visibility: visible !important; }
+  #resumePreview {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    padding: 12mm;
+    box-shadow: none;
+  }
+  .resume h3, .resume .item { break-inside: avoid; }
+  @page { size: A4; margin: 0; }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="brand">Resume<span>Craft</span><small>Created by Arjun Shrestha</small></div>
+  <div class="header-actions">
+    <button class="secondary" id="themeButton">🌙 Theme</button>
+    <button class="secondary" id="saveButton">Save Draft</button>
+    <button class="primary" id="pdfButton">Export PDF</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Build a resume that opens doors.</h1>
+  <p>Create, customize, and preview your professional resume in real time. Choose a template, enter your information, then print or save your resume as a PDF.</p>
+  <div class="badges">
+    <span class="badge">✓ Live preview</span>
+    <span class="badge">✓ 6 templates</span>
+    <span class="badge">✓ Browser-based PDF</span>
+    <span class="badge">✓ Save drafts locally</span>
+  </div>
+</section>
+
+<main class="workspace">
+  <section class="panel">
+    <h2>Resume Editor</h2>
+    <p class="hint">Your preview updates as you type.</p>
+
+    <div class="field">
+      <label for="template">Choose a template</label>
+      <select id="template">
+        <option value="template-modern">Modern Professional</option>
+        <option value="template-compact">Compact</option>
+        <option value="template-creative">Creative</option>
+        <option value="template-elegant">Elegant</option>
+        <option value="template-executive">Executive</option>
+        <option value="template-ats">ATS-Friendly</option>
+      </select>
+    </div>
+
+    <div class="field"><label for="name">Full name</label><input id="name" placeholder="e.g. Alex Sharma"></div>
+    <div class="two">
+      <div class="field"><label for="email">Email</label><input id="email" type="email" placeholder="alex@example.com"></div>
+      <div class="field"><label for="phone">Phone</label><input id="phone" placeholder="+977 98XXXXXXXX"></div>
+    </div>
+    <div class="field"><label for="location">Location</label><input id="location" placeholder="City, Country"></div>
+    <div class="field"><label for="jobTitle">Professional title</label><input id="jobTitle" placeholder="Web Developer"></div>
+    <div class="field"><label for="summary">Professional summary</label><textarea id="summary" placeholder="Write a short introduction about your experience and strengths."></textarea></div>
+
+    <h3 class="section-title">Education</h3>
+    <div class="field"><label for="education">Education details</label><textarea id="education" placeholder="BSc in Computer Science — College Name&#10;2024–2027"></textarea></div>
+
+    <h3 class="section-title">Work Experience</h3>
+    <div class="field"><label for="experience">Experience and achievements</label><textarea id="experience" placeholder="Junior Developer — Company Name (2025–2026)&#10;• Built responsive web pages&#10;• Collaborated with a team"></textarea></div>
+
+    <h3 class="section-title">Skills</h3>
+    <div class="field"><label for="skills">Separate skills with commas</label><textarea id="skills" placeholder="HTML, CSS, JavaScript, Communication"></textarea></div>
+
+    <h3 class="section-title">Projects</h3>
+    <div class="field"><label for="projects">Projects and descriptions</label><textarea id="projects" placeholder="Portfolio Website — Built a responsive personal portfolio."></textarea></div>
+
+    <h3 class="section-title">Certifications</h3>
+    <div class="field"><label for="certificates">Certificates and achievements</label><textarea id="certificates" placeholder="Web Development Certificate — Provider, Year"></textarea></div>
+
+    <div class="toolbar">
+      <button class="primary" id="sampleButton">Load Sample</button>
+      <button class="secondary" id="clearButton">Clear Form</button>
+    </div>
+    <p class="status" id="status" aria-live="polite"></p>
+  </section>
+
+  <section class="panel">
+    <h2>Live Resume Preview</h2>
+    <p class="hint">Review your information before exporting.</p>
+    <div class="preview-wrap">
+      <article id="resumePreview" class="resume template-modern">
+        <h1>Your Name</h1>
+        <div class="contact">Email · Phone · Location</div>
+        <p><strong>Professional Title</strong></p>
+        <h3>Professional Summary</h3><p>Your professional summary will appear here.</p>
+        <h3>Education</h3><p>Add your education in the editor.</p>
+        <h3>Experience</h3><p>Add your work experience in the editor.</p>
+        <h3>Skills</h3><p>Add your skills in the editor.</p>
+        <h3>Projects</h3><p>Add your projects in the editor.</p>
+        <h3>Certifications</h3><p>Add your certifications in the editor.</p>
+      </article>
+    </div>
+    <p class="status">Tip: For best PDF results, use A4 paper and check the print preview.</p>
+  </section>
+</main>
+
+<footer>
+  ResumeCraft Pro · Designed by Arjun Shrestha · Your draft is stored in this browser only.
+</footer>
+
+<script>
+const fields = [
+  "name", "email", "phone", "location", "jobTitle",
+  "summary", "education", "experience", "skills",
+  "projects", "certificates", "template"
+];
+
+const $ = id => document.getElementById(id);
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, ch => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;",
+    '"': "&quot;", "'": "&#39;"
+  }[ch]));
+}
+
+function multiline(value) {
+  return escapeHTML(value.trim()).replace(/\n/g, "<br>");
+}
+
+function listItems(value) {
+  return value.split("\n")
+    .map(line => line.trim())
+    .filter(Boolean)
+    .map(line => `<li>${escapeHTML(line.replace(/^[•*-]\s*/, ""))}</li>`)
+    .join("");
+}
+
+function section(title, value, mode = "paragraph") {
+  if (!value.trim()) return "";
+  let content = mode === "list"
+    ? `<ul>${listItems(value)}</ul>`
+    : `<p>${multiline(value)}</p>`;
+  return `<h3>${title}</h3>${content}`;
+}
+
+function updatePreview() {
+  const name = $("name").value.trim() || "Your Name";
+  const contact = [
+    $("email").value.trim(),
+    $("phone").value.trim(),
+    $("location").value.trim()
+  ].filter(Boolean).map(escapeHTML).join(" · ");
+
+  const title = $("jobTitle").value.trim();
+  const summary = $("summary").value;
+  const education = $("education").value;
+  const experience = $("experience").value;
+  const skills = $("skills").value;
+  const projects = $("projects").value;
+  const certificates = $("certificates").value;
+
+  $("resumePreview").className = "resume " + $("template").value;
+  $("resumePreview").innerHTML = `
+    <h1>${escapeHTML(name)}</h1>
+    <div class="contact">${contact || "Email · Phone · Location"}</div>
+    ${title ? `<p><strong>${escapeHTML(title)}</strong></p>` : ""}
+    ${section("Professional Summary", summary)}
+    ${section("Education", education)}
+    ${section("Experience", experience)}
+    ${section("Skills", skills, "list")}
+    ${section("Projects", projects)}
+    ${section("Certifications", certificates)}
+  `;
+}
+
+function getDraft() {
+  const draft = {};
+  fields.forEach(id => draft[id] = $(id).value);
+  return draft;
+}
+
+function setDraft(draft) {
+  fields.forEach(id => {
+    if (draft[id] !== undefined) $(id).value = draft[id];
+  });
+  updatePreview();
+}
+
+fields.forEach(id => {
+  $(id).addEventListener("input", updatePreview);
+  $(id).addEventListener("change", updatePreview);
+});
+
+$("saveButton").addEventListener("click", () => {
+  try {
+    localStorage.setItem("resumecraft-draft", JSON.stringify(getDraft()));
+    $("status").textContent = "Draft saved in this browser.";
+  } catch {
+    $("status").textContent = "Could not save. Check your browser storage settings.";
+  }
+});
+
+$("pdfButton").addEventListener("click", () => window.print());
+
+$("themeButton").addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+  $("themeButton").textContent = document.body.classList.contains("dark")
+    ? "☀️ Theme" : "🌙 Theme";
+});
+
+$("sampleButton").addEventListener("click", () => {
+  setDraft({
+    name: "Alex Sharma",
+    email: "alex@example.com",
+    phone: "+977 9800000000",
+    location: "Kathmandu, Nepal",
+    jobTitle: "Junior Web Developer",
+    summary: "Motivated beginner web developer interested in building accessible, responsive websites. Enjoys solving problems, learning new technologies, and collaborating on projects.",
+    education: "BSc in Computer Science — Example College\n2024–2027",
+    experience: "Web Development Intern — Example Studio (2025)\n• Created responsive website layouts\n• Improved page consistency and usability",
+    skills: "HTML\nCSS\nJavaScript\nProblem solving\nCommunication",
+    projects: "Student Portfolio Website\nCreated a responsive portfolio showcasing projects and technical skills.",
+    certificates: "Introduction to Web Development — Example Academy, 2025",
+    template: $("template").value
+  });
+  $("status").textContent = "Sample resume loaded. Replace it with your own details.";
+});
+
+$("clearButton").addEventListener("click", () => {
+  if (!confirm("Clear all fields? Save your draft first if you need it.")) return;
+  fields.forEach(id => $(id).value = id === "template" ? "template-modern" : "");
+  updatePreview();
+  $("status").textContent = "Form cleared.";
+});
+
+try {
+  const saved = localStorage.getItem("resumecraft-draft");
+  if (saved) setDraft(JSON.parse(saved));
+  else updatePreview();
+} catch {
+  updatePreview();
+}
+</script>
+</body>
+</html>
+```
